@@ -1,0 +1,64 @@
+2026-12-25T19:11:50.061Z INFO com.placement.dao.JdbcStudentRepository - operation=add status=ok
+2026-12-25T19:11:50.074Z INFO com.placement.dao.JdbcStudentRepository - operation=add status=ok
+2026-12-25T19:11:50.088Z WARNING com.placement.dao.JdbcStudentRepository - operation=add status=error sqlState=23000 errorCode=1,062
+2026-12-25T19:11:50.097Z WARNING com.placement.dao.JdbcStudentRepository - operation=add status=error sqlState=23000 errorCode=1,062
+2026-12-25T19:11:50.110Z INFO com.placement.dao.JdbcStudentRepository - operation=findAll status=ok count=2
+2026-12-25T19:11:50.119Z INFO com.placement.dao.JdbcStudentRepository - operation=findByRollNumber status=found
+2026-12-25T19:11:50.126Z INFO com.placement.dao.JdbcStudentRepository - operation=findByRollNumber status=found
+2026-12-25T19:11:50.133Z INFO com.placement.dao.JdbcStudentRepository - operation=update status=ok
+2026-12-25T19:11:50.139Z INFO com.placement.dao.JdbcStudentRepository - operation=findAll status=ok count=2
+2026-12-25T19:11:50.146Z INFO com.placement.dao.JdbcStudentRepository - operation=findAll status=ok count=2
+2026-12-25T19:11:50.152Z INFO com.placement.dao.JdbcStudentRepository - operation=findByRollNumber status=found
+2026-12-25T19:11:50.158Z INFO com.placement.dao.JdbcStudentRepository - operation=delete status=ok
+2026-12-25T19:11:50.164Z INFO com.placement.dao.JdbcStudentRepository - operation=findByRollNumber status=found
+2026-12-25T19:11:50.169Z INFO com.placement.dao.JdbcStudentRepository - operation=delete status=ok
+2026-12-25T19:11:50.175Z INFO com.placement.dao.JdbcStudentRepository - operation=findAll status=ok count=0
+2026-12-25T19:31:43.934Z INFO com.placement.dao.JdbcUserRepository - operation=createUser status=ok
+2026-12-25T19:32:12.847Z INFO com.placement.dao.JdbcUserRepository - operation=findUserByEmail status=found
+2026-12-25T19:32:13.083Z INFO com.placement.dao.JdbcStudentRepository - operation=findAll status=ok count=0
+2026-12-25T19:32:18.734Z INFO com.placement.dao.JdbcStudentRepository - operation=findAll status=ok count=0
+2026-12-25T19:32:20.949Z INFO com.placement.dao.JdbcStudentRepository - operation=findAll status=ok count=0
+2026-12-25T19:32:27.695Z INFO com.placement.dao.JdbcStudentRepository - operation=findAll status=ok count=0
+2026-12-25T19:32:52.385Z INFO com.placement.dao.JdbcStudentRepository - operation=findAll status=ok count=0
+2026-12-25T19:34:26.361Z INFO com.placement.dao.JdbcStudentRepository - operation=add status=ok
+2026-12-25T19:34:26.389Z INFO com.placement.dao.JdbcStudentRepository - operation=findAll status=ok count=1
+2026-12-25T19:34:33.583Z INFO com.placement.dao.JdbcStudentRepository - operation=findByRollNumber status=found
+2026-12-25T19:34:44.695Z INFO com.placement.dao.JdbcStudentRepository - operation=findAll status=ok count=1
+2026-12-25T19:34:47.298Z INFO com.placement.dao.JdbcStudentRepository - operation=findAll status=ok count=1
+2026-12-25T19:34:49.025Z INFO com.placement.dao.JdbcStudentRepository - operation=findAll status=ok count=1
+2026-12-25T19:35:05.896Z INFO com.placement.dao.JdbcStudentRepository - operation=findAll status=ok count=1
+2026-12-25T19:35:12.794Z INFO com.placement.dao.JdbcStudentRepository - operation=findAll status=ok count=1
+2026-12-25T19:35:34.011Z INFO com.placement.dao.JdbcStudentRepository - operation=findAll status=ok count=1
+2026-12-25T19:35:50.062Z INFO com.placement.dao.JdbcStudentRepository - operation=findAll status=ok count=1
+2026-12-25T19:35:52.695Z INFO com.placement.dao.JdbcStudentRepository - operation=findAll status=ok count=1
+2026-12-25T19:35:56.662Z INFO com.placement.dao.JdbcStudentRepository - operation=findAll status=ok count=1
+2026-12-25T19:36:19.760Z INFO com.placement.dao.JdbcStudentRepository - operation=findAll status=ok count=1
+2026-12-25T19:36:32.562Z INFO com.placement.dao.JdbcStudentRepository - operation=findByRollNumber status=found
+2026-12-25T19:36:54.995Z INFO com.placement.dao.JdbcStudentRepository - operation=findByRollNumber status=found
+2026-12-25T19:37:02.701Z INFO com.placement.dao.JdbcStudentRepository - operation=findAll status=ok count=1
+2026-12-25T19:37:05.343Z INFO com.placement.dao.JdbcStudentRepository - operation=findAll status=ok count=1
+2026-12-25T19:37:29.315Z INFO com.placement.dao.JdbcStudentRepository - operation=findByRollNumber status=found
+2026-12-25T19:37:30.564Z INFO com.placement.dao.JdbcStudentRepository - operation=findAll status=ok count=1
+2026-12-25T19:37:33.929Z INFO com.placement.dao.JdbcStudentRepository - operation=findAll status=ok count=1
+2026-12-25T19:37:37.075Z INFO com.placement.dao.JdbcStudentRepository - operation=findAll status=ok count=1
+2026-12-25T19:37:38.581Z INFO com.placement.dao.JdbcStudentRepository - operation=findAll status=ok count=1
+2026-12-25T19:37:39.414Z INFO com.placement.dao.JdbcStudentRepository - operation=findAll status=ok count=1
+2026-12-25T19:37:40.093Z INFO com.placement.dao.JdbcStudentRepository - operation=findAll status=ok count=1
+2026-12-25T19:37:41.515Z INFO com.placement.dao.JdbcStudentRepository - operation=findAll status=ok count=1
+2026-12-25T19:37:43.894Z INFO com.placement.dao.JdbcStudentRepository - operation=findAll status=ok count=1
+2026-12-25T19:37:44.096Z INFO com.placement.dao.JdbcStudentRepository - operation=findAll status=ok count=1
+2026-12-25T19:37:44.277Z INFO com.placement.dao.JdbcStudentRepository - operation=findAll status=ok count=1
+2026-12-25T19:37:44.495Z INFO com.placement.dao.JdbcStudentRepository - operation=findByRollNumber status=found
+2026-12-25T19:37:44.679Z INFO com.placement.dao.JdbcStudentRepository - operation=findAll status=ok count=1
+2026-12-25T19:37:45.080Z INFO com.placement.dao.JdbcStudentRepository - operation=findAll status=ok count=1
+2026-12-25T19:37:45.497Z INFO com.placement.dao.JdbcStudentRepository - operation=findAll status=ok count=1
+2026-12-25T19:37:45.713Z INFO com.placement.dao.JdbcStudentRepository - operation=findAll status=ok count=1
+2026-12-25T19:37:45.893Z INFO com.placement.dao.JdbcStudentRepository - operation=findAll status=ok count=1
+2026-12-25T19:43:01.925Z INFO com.placement.dao.JdbcStudentRepository - operation=findAll status=ok count=1
+2026-12-25T19:43:03.581Z INFO com.placement.dao.JdbcStudentRepository - operation=findAll status=ok count=1
+2026-12-25T19:43:16.314Z INFO com.placement.dao.JdbcStudentRepository - operation=findAll status=ok count=1
+2026-12-25T19:43:40.628Z INFO com.placement.dao.JdbcStudentRepository - operation=findAll status=ok count=1
+2026-12-25T19:43:44.837Z INFO com.placement.dao.JdbcStudentRepository - operation=findAll status=ok count=1
+2026-12-25T19:44:05.362Z INFO com.placement.dao.JdbcStudentRepository - operation=findAll status=ok count=1
+2026-12-25T19:45:24.761Z INFO com.placement.dao.JdbcUserRepository - operation=findUserByEmail status=not_found
+2026-12-25T19:45:40.806Z INFO com.placement.dao.JdbcStudentRepository - operation=findAll status=ok count=1

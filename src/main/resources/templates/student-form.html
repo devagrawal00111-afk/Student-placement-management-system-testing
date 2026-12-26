@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head(${isEdit} ? 'Edit Student' : 'Add Student')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: navbar(${activeNav})}"></header>
+
+<main class="container">
+    <div class="page-header">
+        <div>
+            <h1 th:text="${isEdit} ? 'Edit Student' : 'Add Student'">Add Student</h1>
+            <p th:text="${isEdit} ? 'Update student fields. Roll number cannot be changed.' : 'Enter the required student details.'">
+                Enter the required student details.
+            </p>
+        </div>
+        <div class="header-actions">
+            <a class="btn btn-secondary" th:href="@{/students}">Back to Students</a>
+        </div>
+    </div>
+
+    <section class="card card-narrow">
+        <div class="card-body">
+            <div class="alert alert-error" role="alert" th:if="${errorMessage}" th:text="${errorMessage}"></div>
+
+            <form th:action="${isEdit} ? @{/students/{r}(r=${rollNumber})} : @{/students}" method="post">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="rollNumber">Roll number</label>
+                        <input id="rollNumber" name="rollNumber" type="text" required minlength="2" maxlength="32"
+                               th:value="${rollNumber}" th:readonly="${isEdit}">
+                        <div class="field-hint">2–32 chars: letters, digits, hyphens, underscores.</div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="graduationYear">Graduation year</label>
+                        <input id="graduationYear" name="graduationYear" type="number" required min="1950" max="2100"
+                               th:value="${graduationYear}">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="fullName">Full name</label>
+                    <input id="fullName" name="fullName" type="text" required minlength="2" maxlength="100"
+                           th:value="${fullName}">
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input id="email" name="email" type="email" required maxlength="254"
+                           th:value="${email}">
+                </div>
+
+                <div class="form-group">
+                    <label for="department">Department</label>
+                    <input id="department" name="department" type="text" required minlength="2" maxlength="80"
+                           th:value="${department}">
+                </div>
+
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="cgpa">CGPA (0.00–10.00)</label>
+                        <input id="cgpa" name="cgpa" type="number" step="0.01" min="0" max="10" required
+                               th:value="${cgpa}">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="activeBacklogs">Active backlogs (0+)</label>
+                        <input id="activeBacklogs" name="activeBacklogs" type="number" step="1" min="0" required
+                               th:value="${activeBacklogs}">
+                    </div>
+                </div>
+
+                <div class="form-actions">
+                    <button class="btn btn-primary" type="submit" th:text="${isEdit} ? 'Save changes' : 'Add student'">Save</button>
+                    <a class="btn btn-secondary" th:href="@{/students}">Cancel</a>
+                </div>
+            </form>
+        </div>
+    </section>
+</main>
+</body>
+</html>

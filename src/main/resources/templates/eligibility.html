@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Eligibility Report')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: navbar(${activeNav})}"></header>
+
+<main class="container">
+    <div class="page-header">
+        <div>
+            <h1>Placement Eligibility Report</h1>
+            <p th:text="|Evaluated against Min CGPA ${#numbers.formatDecimal(criteria.minCgpa, 1, 2)} and Max Active Backlogs ${criteria.maxActiveBacklogs}.|">
+                Evaluated against active criteria.
+            </p>
+        </div>
+        <div class="header-actions">
+            <a class="btn btn-secondary" th:href="@{/criteria}">Update Criteria</a>
+        </div>
+    </div>
+
+    <section class="stats-grid">
+        <div class="stat-card">
+            <div class="stat-label">Total Evaluated</div>
+            <div class="stat-value" th:text="${totalCount}">0</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-label">Eligible</div>
+            <div class="stat-value stat-success" th:text="${eligibleCount}">0</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-label">Ineligible</div>
+            <div class="stat-value stat-danger" th:text="${ineligibleCount}">0</div>
+        </div>
+    </section>
+
+    <section class="card">
+        <div class="card-header">
+            <h2>Detailed Results</h2>
+        </div>
+
+        <div class="empty-state" th:if="${#lists.isEmpty(rows)}">
+            <p>No student records found to evaluate.</p>
+            <a class="btn btn-primary" th:href="@{/students/new}">Add Student</a>
+        </div>
+
+        <div class="table-wrap" th:unless="${#lists.isEmpty(rows)}">
+            <table>
+                <thead>
+                <tr>
+                    <th>Roll No</th>
+                    <th>Full Name</th>
+                    <th>CGPA</th>
+                    <th>Backlogs</th>
+                    <th>Status</th>
+                    <th>Explanation</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="row : ${rows}">
+                    <td><a th:href="@{/students/{r}(r=${row.student.rollNumber})}" th:text="${row.student.rollNumber}">CS01</a></td>
+                    <td th:text="${row.student.fullName}">Name</td>
+                    <td th:text="${#numbers.formatDecimal(row.student.cgpa, 1, 2)}">8.50</td>
+                    <td th:text="${row.student.activeBacklogs}">0</td>
+                    <td>
+                        <span class="badge badge-eligible" th:if="${row.eligibility.eligible}">ELIGIBLE</span>
+                        <span class="badge badge-ineligible" th:unless="${row.eligibility.eligible}">INELIGIBLE</span>
+                    </td>
+                    <td>
+                        <span class="muted" th:if="${row.eligibility.eligible}">All criteria met.</span>
+                        <ul class="reason-list" th:unless="${row.eligibility.eligible}">
+                            <li th:each="reason : ${row.eligibility.failedCriteria}" th:text="${reason}">Reason</li>
+                        </ul>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+</main>
+</body>
+</html>

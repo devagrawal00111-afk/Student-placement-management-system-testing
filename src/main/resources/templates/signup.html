@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Sign up')}"></head>
+<body class="auth-body">
+<main class="auth-card">
+    <div class="brand-badge">SP</div>
+    <h1>Create account</h1>
+    <p class="auth-subtitle">Register to manage student records and check placement eligibility.</p>
+
+    <div class="alert alert-error" role="alert" th:if="${errorMessage}" th:text="${errorMessage}"></div>
+
+    <form th:action="@{/signup}" method="post">
+        <div class="form-group">
+            <label for="fullName">Full name</label>
+            <input id="fullName" name="fullName" type="text" autocomplete="name" required
+                   minlength="2" maxlength="100" th:value="${fullName}" autofocus>
+        </div>
+
+        <div class="form-group">
+            <label for="email">Email</label>
+            <input id="email" name="email" type="email" autocomplete="email" required
+                   maxlength="254" th:value="${email}">
+        </div>
+
+        <div class="form-group">
+            <label for="password">Password</label>
+            <input id="password" name="password" type="password" autocomplete="new-password" required
+                   minlength="8" maxlength="72">
+            <div class="field-hint">Use 8 to 72 characters.</div>
+        </div>
+
+        <button class="btn btn-primary btn-block" type="submit">Create account</button>
+    </form>
+
+    <div class="auth-footer">
+        Already have an account? <a th:href="@{/login}">Sign in</a>
+    </div>
+</main>
+</body>
+</html>

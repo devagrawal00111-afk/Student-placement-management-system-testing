@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Student Details')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: navbar(${activeNav})}"></header>
+
+<main class="container">
+    <div class="page-header">
+        <div>
+            <h1 th:text="${student.fullName}">Student Name</h1>
+            <p th:text="|Roll number: ${student.rollNumber}|">Roll number: CS01</p>
+        </div>
+        <div class="header-actions">
+            <a class="btn btn-secondary" th:href="@{/students}">Back to Students</a>
+            <a class="btn btn-primary" th:href="@{/students/{r}/edit(r=${student.rollNumber})}">Edit Student</a>
+            <form class="inline-form"
+                  th:action="@{/students/{r}/delete(r=${student.rollNumber})}"
+                  method="post"
+                  data-confirm="Delete this student record? This action cannot be undone.">
+                <button class="btn btn-danger" type="submit">Delete</button>
+            </form>
+        </div>
+    </div>
+
+    <div class="alert alert-success" role="status" th:if="${successMessage}" th:text="${successMessage}"></div>
+
+    <section class="card">
+        <div class="card-header">
+            <h2>Record Details</h2>
+            <span class="badge badge-eligible" th:if="${eligibility.eligible}">ELIGIBLE</span>
+            <span class="badge badge-ineligible" th:unless="${eligibility.eligible}">INELIGIBLE</span>
+        </div>
+        <div class="card-body">
+            <dl class="detail-grid">
+                <div class="detail-item">
+                    <dt>Roll number</dt>
+                    <dd th:text="${student.rollNumber}">CS01</dd>
+                </div>
+                <div class="detail-item">
+                    <dt>Full name</dt>
+                    <dd th:text="${student.fullName}">Name</dd>
+                </div>
+                <div class="detail-item">
+                    <dt>Email</dt>
+                    <dd th:text="${student.email}">email@example.edu</dd>
+                </div>
+                <div class="detail-item">
+                    <dt>Department</dt>
+                    <dd th:text="${student.department}">CSE</dd>
+                </div>
+                <div class="detail-item">
+                    <dt>Graduation year</dt>
+                    <dd th:text="${student.graduationYear}">2026</dd>
+                </div>
+                <div class="detail-item">
+                    <dt>CGPA</dt>
+                    <dd th:text="${#numbers.formatDecimal(student.cgpa, 1, 2)}">8.50</dd>
+                </div>
+                <div class="detail-item">
+                    <dt>Active backlogs</dt>
+                    <dd th:text="${student.activeBacklogs}">0</dd>
+                </div>
+            </dl>
+        </div>
+    </section>
+
+    <section class="card spacer-top">
+        <div class="card-header">
+            <h2>Placement Eligibility Breakdown</h2>
+            <span class="muted"
+                  th:text="|Min CGPA: ${#numbers.formatDecimal(criteria.minCgpa, 1, 2)} · Max Backlogs: ${criteria.maxActiveBacklogs}|">
+                Min CGPA: 6.50 · Max Backlogs: 0
+            </span>
+        </div>
+        <div class="card-body">
+            <div class="alert alert-success" th:if="${eligibility.eligible}">
+                This student meets all current placement eligibility criteria.
+            </div>
+            <div th:unless="${eligibility.eligible}">
+                <div class="alert alert-error">
+                    This student does not currently meet the placement eligibility criteria:
+                    <ul class="reason-list">
+                        <li th:each="reason : ${eligibility.failedCriteria}" th:text="${reason}">Reason</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+</main>
+</body>
+</html>

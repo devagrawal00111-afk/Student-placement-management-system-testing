@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Eligibility Criteria')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: navbar(${activeNav})}"></header>
+
+<main class="container">
+    <div class="page-header">
+        <div>
+            <h1>Eligibility Criteria</h1>
+            <p>Configure minimum CGPA and maximum active backlogs for the current running session.</p>
+        </div>
+    </div>
+
+    <section class="card card-narrow">
+        <div class="card-body">
+            <div class="alert alert-success" role="status" th:if="${successMessage}" th:text="${successMessage}"></div>
+            <div class="alert alert-error" role="alert" th:if="${errorMessage}" th:text="${errorMessage}"></div>
+
+            <form th:action="@{/criteria}" method="post">
+                <div class="form-group">
+                    <label for="minCgpa">Minimum CGPA (0.00–10.00)</label>
+                    <input id="minCgpa" name="minCgpa" type="number" step="0.01" min="0" max="10" required
+                           th:value="${minCgpa}">
+                    <div class="field-hint" th:text="|Default: ${defaultMinCgpa} (override persistently via SPMS_MIN_CGPA).|">
+                        Default: 6.50
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="maxActiveBacklogs">Maximum active backlogs (0+)</label>
+                    <input id="maxActiveBacklogs" name="maxActiveBacklogs" type="number" step="1" min="0" required
+                           th:value="${maxActiveBacklogs}">
+                    <div class="field-hint" th:text="|Default: ${defaultMaxBacklogs} (override persistently via SPMS_MAX_BACKLOGS).|">
+                        Default: 0
+                    </div>
+                </div>
+
+                <div class="form-actions">
+                    <button class="btn btn-primary" type="submit">Update Criteria</button>
+                    <a class="btn btn-secondary" th:href="@{/eligibility}">View Report</a>
+                </div>
+            </form>
+        </div>
+    </section>
+</main>
+</body>
+</html>

@@ -1,0 +1,19 @@
+-- Example least-privilege MySQL account for the Student Placement Management System.
+-- Copy/edit and run with an administrative account after running sql/setup.sql.
+-- Replace <REPLACE_WITH_STRONG_PASSWORD> with a strong unique password generated outside source control.
+-- For remote app hosts, replace 'localhost' with the specific app host IP/hostname (avoid '%').
+
+CREATE USER IF NOT EXISTS 'spms_app'@'localhost'
+    IDENTIFIED BY '<REPLACE_WITH_STRONG_PASSWORD>';
+
+-- Grant only the table-level DML permissions required by the application.
+-- No DDL (CREATE, ALTER, DROP), no GRANT OPTION, and no access to other databases.
+GRANT SELECT, INSERT, UPDATE, DELETE
+    ON student_placement.students
+    TO 'spms_app'@'localhost';
+
+GRANT SELECT, INSERT
+    ON student_placement.users
+    TO 'spms_app'@'localhost';
+
+FLUSH PRIVILEGES;

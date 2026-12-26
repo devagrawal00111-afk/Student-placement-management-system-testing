@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Error')}"></head>
+<body class="auth-body">
+<main class="auth-card">
+    <div class="brand-badge">SP</div>
+    <h1>Unable to complete request</h1>
+    <div class="alert alert-error" role="alert"
+         th:text="${errorMessage} ?: 'An error occurred while processing your request.'">
+        An error occurred while processing your request.
+    </div>
+    <div class="auth-footer">
+        <a class="btn btn-primary btn-block" th:href="@{/}">Return to Dashboard</a>
+    </div>
+</main>
+</body>
+</html>

@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Dashboard')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: navbar(${activeNav})}"></header>
+
+<main class="container">
+    <div class="page-header">
+        <div>
+            <h1>Placement Dashboard</h1>
+            <p>Manage student records and evaluate placement readiness at a glance.</p>
+        </div>
+        <div class="header-actions">
+            <a class="btn btn-secondary" th:href="@{/eligibility}">Eligibility Report</a>
+            <a class="btn btn-primary" th:href="@{/students/new}">Add Student</a>
+        </div>
+    </div>
+
+    <section class="stats-grid" aria-label="Placement statistics">
+        <div class="stat-card">
+            <div class="stat-label">Total Students</div>
+            <div class="stat-value" th:text="${totalCount}">0</div>
+            <div class="stat-meta">Registered records</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-label">Eligible</div>
+            <div class="stat-value stat-success" th:text="${eligibleCount}">0</div>
+            <div class="stat-meta">Meet current criteria</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-label">Ineligible</div>
+            <div class="stat-value stat-danger" th:text="${ineligibleCount}">0</div>
+            <div class="stat-meta">Below one or more thresholds</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-label">Active Criteria</div>
+            <div class="stat-value stat-value-sm"
+                 th:text="|CGPA ≥ ${#numbers.formatDecimal(criteria.minCgpa, 1, 2)} · Backlogs ≤ ${criteria.maxActiveBacklogs}|">
+                CGPA ≥ 6.50 · Backlogs ≤ 0
+            </div>
+            <div class="stat-meta"><a th:href="@{/criteria}">Update criteria</a></div>
+        </div>
+    </section>
+
+    <section class="card">
+        <div class="card-header">
+            <h2>Students</h2>
+            <form class="search-bar" th:action="@{/students}" method="get">
+                <input type="text" name="rollNumber" placeholder="Search by roll number..." aria-label="Search by roll number">
+                <button class="btn btn-secondary btn-sm" type="submit">Search</button>
+            </form>
+        </div>
+
+        <div class="empty-state" th:if="${#lists.isEmpty(rows)}">
+            <p>No student records yet. Add your first student to get started.</p>
+            <a class="btn btn-primary" th:href="@{/students/new}">Add Student</a>
+        </div>
+
+        <div class="table-wrap" th:unless="${#lists.isEmpty(rows)}">
+            <table>
+                <thead>
+                <tr>
+                    <th>Roll No</th>
+                    <th>Full Name</th>
+                    <th>Department</th>
+                    <th>Year</th>
+                    <th>CGPA</th>
+                    <th>Backlogs</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="row : ${rows}">
+                    <td><a th:href="@{/students/{r}(r=${row.student.rollNumber})}" th:text="${row.student.rollNumber}">CS01</a></td>
+                    <td th:text="${row.student.fullName}">Name</td>
+                    <td th:text="${row.student.department}">CSE</td>
+                    <td th:text="${row.student.graduationYear}">2026</td>
+                    <td th:text="${#numbers.formatDecimal(row.student.cgpa, 1, 2)}">8.50</td>
+                    <td th:text="${row.student.activeBacklogs}">0</td>
+                    <td>
+                        <span class="badge badge-eligible" th:if="${row.eligibility.eligible}">ELIGIBLE</span>
+                        <span class="badge badge-ineligible" th:unless="${row.eligibility.eligible}">INELIGIBLE</span>
+                    </td>
+                    <td class="actions-cell">
+                        <a class="btn btn-secondary btn-sm" th:href="@{/students/{r}(r=${row.student.rollNumber})}">View</a>
+                        <a class="btn btn-secondary btn-sm" th:href="@{/students/{r}/edit(r=${row.student.rollNumber})}">Edit</a>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+</main>
+</body>
+</html>

@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Students')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: navbar(${activeNav})}"></header>
+
+<main class="container">
+    <div class="page-header">
+        <div>
+            <h1>Students</h1>
+            <p>Add, search by roll number, update, or remove student placement records.</p>
+        </div>
+        <div class="header-actions">
+            <a class="btn btn-primary" th:href="@{/students/new}">Add Student</a>
+        </div>
+    </div>
+
+    <div class="alert alert-success" role="status" th:if="${successMessage}" th:text="${successMessage}"></div>
+    <div class="alert alert-error" role="alert" th:if="${errorMessage}" th:text="${errorMessage}"></div>
+
+    <section class="card">
+        <div class="card-header">
+            <h2 th:text="${searchQuery != null and !searchQuery.isEmpty()} ? 'Search Result' : 'All Students'">All Students</h2>
+            <form class="search-bar" th:action="@{/students}" method="get">
+                <input type="text" name="rollNumber" th:value="${searchQuery}" placeholder="Search by roll number..." aria-label="Search by roll number">
+                <button class="btn btn-secondary btn-sm" type="submit">Search</button>
+                <a class="btn btn-secondary btn-sm" th:if="${searchQuery != null and !searchQuery.isEmpty()}" th:href="@{/students}">Clear</a>
+            </form>
+        </div>
+
+        <div class="empty-state" th:if="${#lists.isEmpty(rows)}">
+            <p th:text="${searchQuery != null and !searchQuery.isEmpty()} ? 'No matching student found.' : 'No student records found.'">
+                No student records found.
+            </p>
+            <a class="btn btn-primary" th:href="@{/students/new}">Add Student</a>
+        </div>
+
+        <div class="table-wrap" th:unless="${#lists.isEmpty(rows)}">
+            <table>
+                <thead>
+                <tr>
+                    <th>Roll No</th>
+                    <th>Full Name</th>
+                    <th>Email</th>
+                    <th>Department</th>
+                    <th>Year</th>
+                    <th>CGPA</th>
+                    <th>Backlogs</th>
+                    <th>Eligibility</th>
+                    <th>Actions</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="row : ${rows}">
+                    <td><a th:href="@{/students/{r}(r=${row.student.rollNumber})}" th:text="${row.student.rollNumber}">CS01</a></td>
+                    <td th:text="${row.student.fullName}">Name</td>
+                    <td th:text="${row.student.email}">email@example.edu</td>
+                    <td th:text="${row.student.department}">CSE</td>
+                    <td th:text="${row.student.graduationYear}">2026</td>
+                    <td th:text="${#numbers.formatDecimal(row.student.cgpa, 1, 2)}">8.50</td>
+                    <td th:text="${row.student.activeBacklogs}">0</td>
+                    <td>
+                        <span class="badge badge-eligible" th:if="${row.eligibility.eligible}">ELIGIBLE</span>
+                        <span class="badge badge-ineligible" th:unless="${row.eligibility.eligible}">INELIGIBLE</span>
+                    </td>
+                    <td class="actions-cell">
+                        <a class="btn btn-secondary btn-sm" th:href="@{/students/{r}(r=${row.student.rollNumber})}">View</a>
+                        <a class="btn btn-secondary btn-sm" th:href="@{/students/{r}/edit(r=${row.student.rollNumber})}">Edit</a>
+                        <form class="inline-form"
+                              th:action="@{/students/{r}/delete(r=${row.student.rollNumber})}"
+                              method="post"
+                              data-confirm="Delete this student record? This action cannot be undone.">
+                            <button class="btn btn-danger btn-sm" type="submit">Delete</button>
+                        </form>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+</main>
+</body>
+</html>

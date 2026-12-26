@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:fragment="head(title)">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title th:text="${title} + ' - Placement Manager'">Placement Manager</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+    <script th:src="@{/js/app.js}" defer></script>
+</head>
+<body>
+<header class="navbar" th:fragment="navbar(activeNav)">
+    <div class="navbar-inner">
+        <a class="brand" th:href="@{/}">
+            <span class="brand-badge brand-badge-sm">SP</span>
+            <span>Placement Manager</span>
+        </a>
+        <nav class="nav-links" aria-label="Primary navigation">
+            <a class="nav-link" th:classappend="${activeNav == 'dashboard'} ? ' active' : ''" th:href="@{/}">Dashboard</a>
+            <a class="nav-link" th:classappend="${activeNav == 'students'} ? ' active' : ''" th:href="@{/students}">Students</a>
+            <a class="nav-link" th:classappend="${activeNav == 'eligibility'} ? ' active' : ''" th:href="@{/eligibility}">Eligibility</a>
+            <a class="nav-link" th:classappend="${activeNav == 'criteria'} ? ' active' : ''" th:href="@{/criteria}">Criteria</a>
+        </nav>
+        <div class="nav-user">
+            <span class="user-pill" sec:authentication="name">user</span>
+            <form class="inline-form" th:action="@{/logout}" method="post">
+                <button class="btn btn-secondary btn-sm" type="submit">Sign out</button>
+            </form>
+        </div>
+    </div>
+</header>
+</body>
+</html>
